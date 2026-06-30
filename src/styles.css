@@ -1,0 +1,141 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+}
+
+:root {
+  --radius: 1rem;
+
+  /* World-class white / purple palette */
+  --background: oklch(0.99 0.01 96);
+  --foreground: oklch(0.12 0.03 16);
+
+  --surface: oklch(0.995 0.005 95);
+  --surface-foreground: oklch(0.14 0.03 18);
+
+  --card: oklch(0.995 0.005 97);
+  --card-foreground: oklch(0.14 0.03 18);
+  --popover: oklch(0.995 0.005 98);
+  --popover-foreground: oklch(0.14 0.03 18);
+
+  --primary: oklch(0.38 0.28 282);
+  --primary-foreground: oklch(0.98 0.01 97);
+  --primary-glow: oklch(0.72 0.32 287);
+
+  --secondary: oklch(0.60 0.16 305);
+  --secondary-foreground: oklch(0.12 0.03 18);
+
+  --muted: oklch(0.72 0.03 35);
+  --muted-foreground: oklch(0.35 0.03 22);
+
+  --accent: oklch(0.48 0.34 322);
+  --accent-foreground: oklch(0.98 0.01 97);
+
+  --destructive: oklch(0.68 0.30 22);
+  --destructive-foreground: oklch(0.98 0.005 97);
+
+  --border: oklch(0.88 0.01 35 / 0.24);
+  --input: oklch(0.94 0.01 92);
+  --ring: oklch(0.38 0.28 286);
+
+  --gradient-hero: radial-gradient(circle at top left, oklch(0.65 0.34 286 / 0.22), transparent 28%), radial-gradient(circle at bottom right, oklch(0.55 0.28 320 / 0.18), transparent 30%);
+  --gradient-primary: linear-gradient(135deg, oklch(0.38 0.28 282), oklch(0.50 0.30 325));
+  --gradient-border: linear-gradient(135deg, oklch(0.38 0.28 282 / 0.45), transparent);
+
+  --shadow-glow: 0 0 90px -24px oklch(0.44 0.30 292 / 0.20);
+  --shadow-elegant: 0 30px 100px -44px rgba(34, 18, 87, 0.10);
+  --shadow-card: 0 32px 68px -34px rgba(33, 18, 90, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.44);
+
+  --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-background);
+    background-image: radial-gradient(circle at top left, rgba(123, 79, 255, 0.13), transparent 24%), radial-gradient(circle at bottom right, rgba(213, 111, 255, 0.10), transparent 30%);
+    color: var(--color-foreground);
+    font-feature-settings: "ss01", "cv11";
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: oklch(0.38 0.25 282 / 0.35);
+    color: var(--color-foreground);
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@utility text-gradient {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+@utility surface-card {
+  background: linear-gradient(180deg, oklch(0.995 0.005 96), oklch(0.99 0.01 94));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(16px);
+}
+
+@utility glow-ring {
+  box-shadow: var(--shadow-glow);
+}
